@@ -22,6 +22,7 @@ assert(js.includes("Language access"), "Agent data must include language-access 
 assert(js.includes("Cognitive load"), "Agent data must include cognitive-load checks.");
 assert(js.includes("Trust and safety"), "Agent data must include trust/safety checks.");
 assert(js.includes("GitLab issue"), "GitLab evidence package was not generated.");
+assert(js.includes("Suggested diff preview"), "Patch preview is missing.");
 assert(js.includes("Human reviewer must verify"), "Agent guardrails are missing.");
 assert(js.includes("False-positive control"), "Self-review guardrails are missing.");
 assert(html.includes("Replay trace"), "Journey replay trace is missing.");

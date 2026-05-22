@@ -459,6 +459,7 @@ button:disabled {
 .finding,
 .repair-step,
 .critique-item,
+.patch-preview,
 .matrix-item {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -512,6 +513,18 @@ button:disabled {
   padding: 14px;
   color: #1f2933;
   background: #fbfbfb;
+  white-space: pre-wrap;
+}
+
+.patch-preview pre {
+  overflow: auto;
+  max-height: 260px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 10px 0 0;
+  padding: 12px;
+  color: #193047;
+  background: #f7fbff;
   white-space: pre-wrap;
 }
 

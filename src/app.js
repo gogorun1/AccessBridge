@@ -78,7 +78,17 @@ const scenarios = {
       "Replayed keyboard path from file picker to submit and found ambiguous action naming.",
       "Injected invalid-file recovery and confirmed the validation error was not announced.",
       "Escalated severity because the failure can block housing-support submission."
-    ]
+    ],
+    patch: `diff --git a/components/IncomeProofUpload.tsx b/components/IncomeProofUpload.tsx
+@@
+- <button aria-label="" onClick={submitFile}>Submit</button>
++ <button onClick={submitFile}>Upload income proof</button>
+@@
+- <p className="error">{uploadError}</p>
++ <p id="income-proof-error" role="alert" className="error">{uploadError}</p>
++ <input aria-describedby={uploadError ? "income-proof-error" : undefined} />
+@@
++ <SaveAndReturnReceipt deadline={rentReliefDeadline} />`
   },
   clinic: {
     service: "Community clinic",
@@ -142,7 +152,16 @@ const scenarios = {
       "Compared available and unavailable slot affordances without color perception.",
       "Measured card stability after clinic and language filters changed.",
       "Escalated severity because slot loss can delay care."
-    ]
+    ],
+    patch: `diff --git a/components/AppointmentSlot.tsx b/components/AppointmentSlot.tsx
+@@
+- <button className={slot.open ? "green" : "gray"}>{slot.time}</button>
++ <button className="slotButton" aria-describedby={statusId}>
++   <span>{slot.time}</span>
++   <span id={statusId}>{slot.open ? "Available" : "Full"}</span>
++ </button>
+@@
++ <AppointmentSummary stableHeight selectedSlot={selectedSlot} />`
   },
   "benefits-appeal": {
     service: "Benefits appeal",
@@ -206,7 +225,19 @@ const scenarios = {
       "Compared visible evidence requirements against the validation contract.",
       "Submitted final step and checked whether receipt proof remained accessible.",
       "Escalated severity because appeal rights can expire without recoverable proof."
-    ]
+    ],
+    patch: `diff --git a/content/appeals/evidenceRequirements.json b/content/appeals/evidenceRequirements.json
+@@
++ {
++   "required": ["benefit_notice", "photo_id"],
++   "locales": ["en", "es", "vi"],
++   "sourceOfTruth": "appeal-validation-contract"
++ }
+diff --git a/components/AppealReceipt.tsx b/components/AppealReceipt.tsx
+@@
+- <Toast>{confirmationNumber}</Toast>
++ <h1 tabIndex="-1">Appeal submitted: {confirmationNumber}</h1>
++ <PrintableReceipt confirmationNumber={confirmationNumber} />`
   }
 };
 
@@ -391,6 +422,13 @@ function renderRepairPlan() {
       `
     )
     .join("");
+  els.repairPlan.insertAdjacentHTML(
+    "beforeend",
+    `<article class="patch-preview">
+      <h3>Suggested patch preview</h3>
+      <pre tabindex="0">${escapeHtml(scenario().patch)}</pre>
+    </article>`
+  );
   els.applyRepair.disabled = false;
 }
 
@@ -425,6 +463,11 @@ MR title: Repair critical ${item.service} accessibility blockers
 
 ## Proposed changes
 ${repairList}
+
+## Suggested diff preview
+\`\`\`diff
+${item.patch}
+\`\`\`
 
 ## Acceptance checks
 ${acceptanceList}

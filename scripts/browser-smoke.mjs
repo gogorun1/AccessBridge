@@ -64,6 +64,7 @@ async function runViewport(browser, name, viewport) {
   }
 
   await page.getByRole("tab", { name: "Repair" }).click();
+  await page.getByText("Suggested patch preview").waitFor();
   await page.getByRole("button", { name: "Preview repaired flow" }).click();
   await page.getByText("Repaired journey preview passes core gates").waitFor();
 
