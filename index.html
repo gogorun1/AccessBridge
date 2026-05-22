@@ -93,28 +93,33 @@
 
         <div class="portal-frame" id="portalFrame" data-state="before">
           <div class="portal-toolbar">
-            <strong>CityAid rent relief</strong>
+            <strong id="portalServiceName">CityAid rent relief</strong>
             <span id="portalMode">Before repair</span>
           </div>
           <div class="portal-body">
-            <nav class="portal-steps" aria-label="Application steps">
+            <nav class="portal-steps" id="portalSteps" aria-label="Application steps">
               <span class="done">Profile</span>
               <span class="done">Household</span>
               <span class="active">Income proof</span>
               <span>Submit</span>
             </nav>
             <form class="mock-form" aria-label="Income proof upload">
-              <label for="incomeFile">Income proof</label>
+              <label for="incomeFile" id="mockFieldLabel">Income proof</label>
               <div class="file-row">
                 <input id="incomeFile" type="file">
-                <button class="broken-button" type="button" aria-label="Simulated service submit control">
+                <button
+                  class="broken-button"
+                  id="mockAuxButton"
+                  type="button"
+                  aria-label="Simulated service submit control"
+                >
                   Submit
                 </button>
               </div>
               <p class="form-error" id="formError">
                 File type not accepted. Upload PDF, PNG, or JPG.
               </p>
-              <button class="portal-submit" type="button">Continue</button>
+              <button class="portal-submit" id="portalSubmit" type="button">Continue</button>
             </form>
           </div>
         </div>

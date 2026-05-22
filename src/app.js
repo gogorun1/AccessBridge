@@ -7,6 +7,17 @@ const scenarios = {
     affected: "Keyboard-only and screen-reader applicants",
     harm:
       "Applicants can miss the rent-relief deadline because the upload failure is not recoverable without sighted mouse assistance.",
+    portal: {
+      title: "CityAid portal",
+      service: "CityAid rent relief",
+      steps: ["Profile", "Household", "Income proof", "Submit"],
+      activeStep: 2,
+      fieldLabel: "Income proof",
+      auxButton: "Submit",
+      primaryButton: "Continue",
+      beforeMessage: "File type not accepted. Upload PDF, PNG, or JPG.",
+      afterMessage: "Upload checked. Accepted formats are PDF, PNG, or JPG. Your progress is saved."
+    },
     blockers: [
       {
         title: "Submit control has no meaningful accessible name",
@@ -77,6 +88,17 @@ const scenarios = {
     affected: "Mobile low-vision patients",
     harm:
       "Patients can fail to book care because appointment cards rely on small color-only status cues and unstable tap targets.",
+    portal: {
+      title: "CareConnect portal",
+      service: "Community clinic",
+      steps: ["Search", "Filter", "Intake", "Confirm"],
+      activeStep: 1,
+      fieldLabel: "Preferred appointment proof",
+      auxButton: "Filter",
+      primaryButton: "Book visit",
+      beforeMessage: "Open slots are shown with color only and may shift after filtering.",
+      afterMessage: "Slots now include text status, stable actions, and a confirmation summary."
+    },
     blockers: [
       {
         title: "Slot availability is communicated by color only",
@@ -130,6 +152,17 @@ const scenarios = {
     affected: "Multilingual applicants and screen-reader users",
     harm:
       "Applicants can lose appeal rights because translated instructions diverge from the English validation rules.",
+    portal: {
+      title: "AppealPath portal",
+      service: "Benefits appeal",
+      steps: ["Notice", "Evidence", "Statement", "Receipt"],
+      activeStep: 1,
+      fieldLabel: "Appeal evidence",
+      auxButton: "Upload",
+      primaryButton: "Submit appeal",
+      beforeMessage: "Translated instructions omit one required document and the receipt is temporary.",
+      afterMessage: "Evidence rules match every locale and the receipt remains available after submission."
+    },
     blockers: [
       {
         title: "Translated instructions omit evidence requirements",
@@ -269,8 +302,14 @@ const els = {
   evidenceMatrix: document.querySelector("#evidenceMatrix"),
   traceList: document.querySelector("#traceList"),
   critiquePlan: document.querySelector("#critiquePlan"),
+  previewTitle: document.querySelector("#previewTitle"),
   portalFrame: document.querySelector("#portalFrame"),
+  portalServiceName: document.querySelector("#portalServiceName"),
+  portalSteps: document.querySelector("#portalSteps"),
   portalMode: document.querySelector("#portalMode"),
+  mockFieldLabel: document.querySelector("#mockFieldLabel"),
+  mockAuxButton: document.querySelector("#mockAuxButton"),
+  portalSubmit: document.querySelector("#portalSubmit"),
   formError: document.querySelector("#formError")
 };
 
@@ -433,11 +472,28 @@ function renderEvidenceMatrix() {
     .join("");
 }
 
+function renderPortalPreview() {
+  const portal = scenario().portal;
+  els.previewTitle.textContent = portal.title;
+  els.portalServiceName.textContent = portal.service;
+  els.mockFieldLabel.textContent = portal.fieldLabel;
+  els.mockAuxButton.textContent = portal.auxButton;
+  els.portalSubmit.textContent = portal.primaryButton;
+  els.portalSteps.innerHTML = portal.steps
+    .map((step, index) => {
+      const className =
+        index < portal.activeStep ? "done" : index === portal.activeStep ? "active" : "";
+      return `<span class="${className}">${escapeHtml(step)}</span>`;
+    })
+    .join("");
+}
+
 function resetPortal() {
   state.repaired = false;
+  renderPortalPreview();
   els.portalFrame.dataset.state = "before";
   els.portalMode.textContent = "Before repair";
-  els.formError.textContent = "File type not accepted. Upload PDF, PNG, or JPG.";
+  els.formError.textContent = scenario().portal.beforeMessage;
   renderEvidenceMatrix();
 }
 
@@ -487,8 +543,7 @@ function applyRepairPreview() {
   state.repaired = true;
   els.portalFrame.dataset.state = "after";
   els.portalMode.textContent = "After repair";
-  els.formError.textContent =
-    "Upload checked. Accepted formats are PDF, PNG, or JPG. Your progress is saved.";
+  els.formError.textContent = scenario().portal.afterMessage;
   renderEvidenceMatrix();
   setStatus("Repaired journey preview passes core gates");
 }
@@ -521,6 +576,7 @@ function bindTabs() {
 }
 
 function init() {
+  renderPortalPreview();
   renderEvidenceMatrix();
   bindTabs();
   els.runAssessment.addEventListener("click", runAssessment);

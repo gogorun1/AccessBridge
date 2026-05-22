@@ -39,8 +39,18 @@ async function runViewport(browser, name, viewport) {
   const page = await context.newPage();
   await page.goto(url, { waitUntil: "networkidle" });
 
-  await page.getByRole("button", { name: "Run assessment" }).click();
-  await page.getByText("Incident package ready for review").waitFor();
+  const journeys = [
+    { value: "rent-relief", portal: "CityAid portal" },
+    { value: "clinic", portal: "CareConnect portal" },
+    { value: "benefits-appeal", portal: "AppealPath portal" }
+  ];
+
+  for (const journey of journeys) {
+    await page.locator(`input[name="journey"][value="${journey.value}"]`).check();
+    await page.getByText(journey.portal).waitFor();
+    await page.getByRole("button", { name: "Run assessment" }).click();
+    await page.getByText("Incident package ready for review").waitFor();
+  }
 
   await page.getByRole("tab", { name: "Repair" }).click();
   await page.getByRole("button", { name: "Preview repaired flow" }).click();
