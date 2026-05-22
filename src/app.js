@@ -61,6 +61,12 @@ const scenarios = {
         acceptance:
           "The journey never dead-ends; the applicant can preserve progress before the deadline."
       }
+    ],
+    trace: [
+      "Loaded rent-relief flow and mapped the deadline-sensitive upload step.",
+      "Replayed keyboard path from file picker to submit and found ambiguous action naming.",
+      "Injected invalid-file recovery and confirmed the validation error was not announced.",
+      "Escalated severity because the failure can block housing-support submission."
     ]
   },
   clinic: {
@@ -108,6 +114,12 @@ const scenarios = {
         acceptance:
           "Keyboard and touch replay can review the final choice without layout shift."
       }
+    ],
+    trace: [
+      "Loaded appointment search flow with mobile low-vision constraints.",
+      "Compared available and unavailable slot affordances without color perception.",
+      "Measured card stability after clinic and language filters changed.",
+      "Escalated severity because slot loss can delay care."
     ]
   },
   "benefits-appeal": {
@@ -155,6 +167,12 @@ const scenarios = {
         acceptance:
           "Screen-reader replay can navigate back to the receipt after submission."
       }
+    ],
+    trace: [
+      "Loaded denial appeal flow across English and translated instruction sets.",
+      "Compared visible evidence requirements against the validation contract.",
+      "Submitted final step and checked whether receipt proof remained accessible.",
+      "Escalated severity because appeal rights can expire without recoverable proof."
     ]
   }
 };
@@ -201,6 +219,37 @@ const matrixTemplate = [
   }
 ];
 
+const critiqueTemplate = [
+  {
+    title: "False-positive control",
+    risk:
+      "Automated analysis can overstate severity when a code pattern looks inaccessible but live assistive-technology behavior is acceptable.",
+    response:
+      "The GitLab package labels agent findings as reviewable evidence and requires human confirmation before merge."
+  },
+  {
+    title: "Policy and translation drift",
+    risk:
+      "The agent can repair UI mechanics while missing that translated instructions or policy rules are wrong.",
+    response:
+      "Language-access cases stay in review until a policy owner verifies the content source of truth."
+  },
+  {
+    title: "Fallback path quality",
+    risk:
+      "Adding a phone number can become a fake solution if staffing, hours, or interpreter coverage are unavailable.",
+    response:
+      "Fallbacks are treated as testable service paths with their own acceptance checks."
+  },
+  {
+    title: "Privacy of vulnerable users",
+    risk:
+      "Incident traces may include sensitive disability, housing, medical, or immigration context.",
+    response:
+      "The package uses synthetic personas; real user evidence must be redacted before GitLab export."
+  }
+];
+
 const state = {
   selectedJourney: "rent-relief",
   selectedPersona: "keyboard-screenreader",
@@ -218,6 +267,8 @@ const els = {
   gitlabPackage: document.querySelector("#gitlabPackage"),
   applyRepair: document.querySelector("#applyRepair"),
   evidenceMatrix: document.querySelector("#evidenceMatrix"),
+  traceList: document.querySelector("#traceList"),
+  critiquePlan: document.querySelector("#critiquePlan"),
   portalFrame: document.querySelector("#portalFrame"),
   portalMode: document.querySelector("#portalMode"),
   formError: document.querySelector("#formError")
@@ -345,6 +396,29 @@ ${acceptanceList}
 - Any fallback phone or paper path must be tested as part of the service journey.`;
 }
 
+function renderTrace() {
+  els.traceList.innerHTML = scenario()
+    .trace.map((step) => `<li>${escapeHtml(step)}</li>`)
+    .join("");
+}
+
+function renderCritiquePlan() {
+  els.critiquePlan.innerHTML = critiqueTemplate
+    .map(
+      (item) => `
+        <article class="critique-item">
+          <header>
+            <h3>${escapeHtml(item.title)}</h3>
+            <span class="pill high">Guardrail</span>
+          </header>
+          <p><strong>Risk:</strong> ${escapeHtml(item.risk)}</p>
+          <p><strong>Response:</strong> ${escapeHtml(item.response)}</p>
+        </article>
+      `
+    )
+    .join("");
+}
+
 function renderEvidenceMatrix() {
   const statusKey = state.repaired ? "after" : "before";
   els.evidenceMatrix.innerHTML = matrixTemplate
@@ -374,6 +448,8 @@ function renderRunResults() {
   renderFindings();
   renderRepairPlan();
   renderGitLabPackage();
+  renderTrace();
+  renderCritiquePlan();
 }
 
 async function runAssessment() {
@@ -396,6 +472,8 @@ function resetAssessment() {
   els.findingsList.innerHTML = "";
   els.repairPlan.innerHTML = "";
   els.gitlabPackage.textContent = "No package generated yet.";
+  els.traceList.innerHTML = "<li>Waiting for assessment run.</li>";
+  els.critiquePlan.innerHTML = "";
   els.applyRepair.disabled = true;
   resetPortal();
   setStatus("Ready to run journey assessment");
@@ -458,4 +536,3 @@ function init() {
 }
 
 init();
-

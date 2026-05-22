@@ -118,6 +118,13 @@
             </form>
           </div>
         </div>
+
+        <div class="trace-panel" aria-labelledby="traceTitle">
+          <h3 id="traceTitle">Replay trace</h3>
+          <ol id="traceList" class="trace-list">
+            <li>Waiting for assessment run.</li>
+          </ol>
+        </div>
       </section>
 
       <section class="insight-panel" aria-labelledby="insightTitle">
@@ -140,6 +147,9 @@
           <button role="tab" id="tabGitLab" aria-selected="false" aria-controls="panelGitLab">
             GitLab
           </button>
+          <button role="tab" id="tabReview" aria-selected="false" aria-controls="panelReview">
+            Review
+          </button>
         </div>
 
         <div id="panelFindings" class="tab-panel" role="tabpanel" aria-labelledby="tabFindings">
@@ -153,6 +163,9 @@
         </div>
         <div id="panelGitLab" class="tab-panel" role="tabpanel" aria-labelledby="tabGitLab" hidden>
           <pre id="gitlabPackage" class="package-preview" tabindex="0">No package generated yet.</pre>
+        </div>
+        <div id="panelReview" class="tab-panel" role="tabpanel" aria-labelledby="tabReview" hidden>
+          <div id="critiquePlan" class="stacked-list"></div>
         </div>
       </section>
 

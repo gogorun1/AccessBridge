@@ -268,6 +268,26 @@ button:disabled {
   background: #fff;
 }
 
+.trace-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 14px;
+  padding: 12px;
+  background: #fff;
+}
+
+.trace-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.trace-list li {
+  color: var(--muted);
+  line-height: 1.38;
+}
+
 .portal-toolbar {
   justify-content: space-between;
   gap: 12px;
@@ -414,6 +434,7 @@ button:disabled {
   gap: 4px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 12px;
+  overflow-x: auto;
 }
 
 .tab-list button {
@@ -437,6 +458,7 @@ button:disabled {
 
 .finding,
 .repair-step,
+.critique-item,
 .matrix-item {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -445,7 +467,8 @@ button:disabled {
 }
 
 .finding header,
-.repair-step header {
+.repair-step header,
+.critique-item header {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -473,6 +496,7 @@ button:disabled {
 
 .finding p,
 .repair-step p,
+.critique-item p,
 .matrix-item p {
   margin-bottom: 0;
   color: var(--muted);

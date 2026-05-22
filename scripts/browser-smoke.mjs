@@ -51,6 +51,9 @@ async function runViewport(browser, name, viewport) {
   assert(packageText.includes("GitLab issue"), "GitLab package is missing issue content.");
   assert(packageText.includes("Agent guardrails"), "GitLab package is missing guardrails.");
 
+  await page.getByRole("tab", { name: "Review" }).click();
+  await page.getByText("False-positive control").waitFor();
+
   const axe = await new AxeBuilder({ page }).analyze();
   const serious = axe.violations.filter((violation) =>
     ["serious", "critical"].includes(violation.impact || "")
