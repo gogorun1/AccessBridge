@@ -313,8 +313,8 @@ button:disabled {
 
 .portal-steps .active {
   border-color: rgba(168, 95, 0, 0.36);
-  color: var(--amber);
-  background: rgba(168, 95, 0, 0.1);
+  color: #704100;
+  background: rgba(168, 95, 0, 0.14);
 }
 
 .mock-form {
@@ -568,4 +568,3 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
-
