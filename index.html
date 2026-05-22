@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="AccessBridge is an accessibility incident response agent for public-service teams."
+    >
+    <title>AccessBridge</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to workspace</a>
+
+    <header class="topbar" aria-label="AccessBridge workspace header">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">AB</div>
+        <div>
+          <p class="eyebrow">Public-service reliability</p>
+          <h1>AccessBridge</h1>
+        </div>
+      </div>
+      <div class="run-status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Ready to run journey assessment</span>
+      </div>
+    </header>
+
+    <main id="main" class="app-shell">
+      <section class="control-panel" aria-labelledby="controlTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Agent setup</p>
+          <h2 id="controlTitle">Critical journey</h2>
+        </div>
+
+        <fieldset class="choice-group">
+          <legend>Service flow</legend>
+          <label>
+            <input type="radio" name="journey" value="rent-relief" checked>
+            <span>
+              <strong>Rent relief application</strong>
+              <small>Income proof upload and deadline submission</small>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="journey" value="clinic">
+            <span>
+              <strong>Community clinic appointment</strong>
+              <small>Slot search, intake form, and confirmation</small>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="journey" value="benefits-appeal">
+            <span>
+              <strong>Benefits denial appeal</strong>
+              <small>Evidence upload, appeal statement, and receipt</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <fieldset class="choice-group compact">
+          <legend>User lens</legend>
+          <label>
+            <input type="radio" name="persona" value="keyboard-screenreader" checked>
+            <span>Keyboard + screen reader</span>
+          </label>
+          <label>
+            <input type="radio" name="persona" value="low-vision-mobile">
+            <span>Low vision + mobile</span>
+          </label>
+          <label>
+            <input type="radio" name="persona" value="multilingual">
+            <span>Multilingual applicant</span>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button id="runAssessment" class="primary-action" type="button">
+            Run assessment
+          </button>
+          <button id="resetAssessment" class="secondary-action" type="button">
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <section class="preview-panel" aria-labelledby="previewTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Simulated service</p>
+          <h2 id="previewTitle">CityAid portal</h2>
+        </div>
+
+        <div class="portal-frame" id="portalFrame" data-state="before">
+          <div class="portal-toolbar">
+            <strong>CityAid rent relief</strong>
+            <span id="portalMode">Before repair</span>
+          </div>
+          <div class="portal-body">
+            <nav class="portal-steps" aria-label="Application steps">
+              <span class="done">Profile</span>
+              <span class="done">Household</span>
+              <span class="active">Income proof</span>
+              <span>Submit</span>
+            </nav>
+            <form class="mock-form" aria-label="Income proof upload">
+              <label for="incomeFile">Income proof</label>
+              <div class="file-row">
+                <input id="incomeFile" type="file">
+                <button class="broken-button" type="button" aria-label="">
+                  Submit
+                </button>
+              </div>
+              <p class="form-error" id="formError">
+                File type not accepted. Upload PDF, PNG, or JPG.
+              </p>
+              <button class="portal-submit" type="button">Continue</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="insight-panel" aria-labelledby="insightTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Agent output</p>
+          <h2 id="insightTitle">Incident command</h2>
+        </div>
+
+        <div class="incident-summary" id="incidentSummary">
+          <p class="empty-state">Run an assessment to generate an incident brief.</p>
+        </div>
+
+        <div class="tab-list" role="tablist" aria-label="Agent output views">
+          <button role="tab" id="tabFindings" aria-selected="true" aria-controls="panelFindings">
+            Findings
+          </button>
+          <button role="tab" id="tabRepair" aria-selected="false" aria-controls="panelRepair">
+            Repair
+          </button>
+          <button role="tab" id="tabGitLab" aria-selected="false" aria-controls="panelGitLab">
+            GitLab
+          </button>
+        </div>
+
+        <div id="panelFindings" class="tab-panel" role="tabpanel" aria-labelledby="tabFindings">
+          <div id="findingsList" class="stacked-list"></div>
+        </div>
+        <div id="panelRepair" class="tab-panel" role="tabpanel" aria-labelledby="tabRepair" hidden>
+          <div id="repairPlan" class="stacked-list"></div>
+          <button id="applyRepair" class="secondary-action" type="button" disabled>
+            Preview repaired flow
+          </button>
+        </div>
+        <div id="panelGitLab" class="tab-panel" role="tabpanel" aria-labelledby="tabGitLab" hidden>
+          <pre id="gitlabPackage" class="package-preview" tabindex="0">No package generated yet.</pre>
+        </div>
+      </section>
+
+      <section class="evidence-band" aria-labelledby="evidenceTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Quality gates</p>
+          <h2 id="evidenceTitle">Evidence matrix</h2>
+        </div>
+        <div id="evidenceMatrix" class="matrix" role="list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
+
