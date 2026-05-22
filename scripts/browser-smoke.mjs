@@ -37,7 +37,18 @@ function assert(condition, message) {
 async function runViewport(browser, name, viewport) {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
+  const errors = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      errors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    errors.push(error.message);
+  });
+
   await page.goto(url, { waitUntil: "networkidle" });
+  assert(await page.getByRole("heading", { name: "AccessBridge" }).isVisible(), "App header missing.");
 
   const journeys = [
     { value: "rent-relief", portal: "CityAid portal" },
@@ -63,6 +74,7 @@ async function runViewport(browser, name, viewport) {
 
   await page.getByRole("tab", { name: "Review" }).click();
   await page.getByText("False-positive control").waitFor();
+  assert(errors.length === 0, `Browser errors in ${name}: ${errors.join(" | ")}`);
 
   const axe = await new AxeBuilder({ page }).analyze();
   const serious = axe.violations.filter((violation) =>
